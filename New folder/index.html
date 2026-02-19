@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume & CV Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">Resume & CV Maker</h1>
+                <div class="template-selector">
+                    <button class="template-btn active" data-template="modern">Modern</button>
+                    <button class="template-btn" data-template="classic">Classic</button>
+                    <button class="template-btn" data-template="creative">Creative</button>
+                    <button class="template-btn" data-template="executive">Executive</button>
+                    <button class="template-btn" data-template="tech">Tech</button>
+                    <button class="template-btn" data-template="minimalist">Minimalist</button>
+                    <button class="template-btn" data-template="corporate">Corporate</button>
+                    <button class="template-btn" data-template="designer">Designer</button>
+                    <button class="template-btn" data-template="academic">Academic</button>
+                    <button class="template-btn" data-template="startup">Startup</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Form Section -->
+            <section class="form-section">
+                <form id="resumeForm" class="resume-form">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <h3 class="section-title">Personal Information</h3>
+                        <div class="input-group">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="jobTitle" class="form-label">Professional Title *</label>
+                            <input type="text" id="jobTitle" name="jobTitle" class="form-control" placeholder="e.g. Software Engineer" required>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="linkedin" class="form-label">LinkedIn Profile</label>
+                                <input type="url" id="linkedin" name="linkedin" class="form-control" placeholder="https://linkedin.com/in/yourname">
+                            </div>
+                            <div class="input-group">
+                                <label for="website" class="form-label">Website/Portfolio</label>
+                                <input type="url" id="website" name="website" class="form-control" placeholder="https://yourwebsite.com">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" id="location" name="location" class="form-control" placeholder="City, State">
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary -->
+                    <div class="form-group">
+                        <h3 class="section-title">Professional Summary</h3>
+                        <div class="input-group">
+                            <label for="summary" class="form-label">Professional Summary/Objective *</label>
+                            <textarea id="summary" name="summary" class="form-control" rows="4" placeholder="Brief description of your professional background and career objectives..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Work Experience -->
+                    <div class="form-group">
+                        <div class="section-header">
+                            <h3 class="section-title">Work Experience</h3>
+                            <button type="button" class="btn btn--secondary btn--sm" id="addWorkBtn">Add Another Job</button>
+                        </div>
+                        <div id="workExperienceContainer">
+                            <div class="work-entry">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label class="form-label">Job Title *</label>
+                                        <input type="text" name="workJobTitle" class="form-control" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="form-label">Company Name *</label>
+                                        <input type="text" name="workCompany" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label class="form-label">Start Date *</label>
+                                        <input type="month" name="workStartDate" class="form-control" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="form-label">End Date</label>
+                                        <input type="month" name="workEndDate" class="form-control">
+                                    </div>
+                                    <div class="input-group checkbox-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" name="workCurrent" class="checkbox">
+                                            Current Position
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label class="form-label">Job Description/Responsibilities *</label>
+                                    <textarea name="workDescription" class="form-control" rows="3" placeholder="Describe your key responsibilities and achievements..." required></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <div class="section-header">
+                            <h3 class="section-title">Education</h3>
+                            <button type="button" class="btn btn--secondary btn--sm" id="addEducationBtn">Add Another Education</button>
+                        </div>
+                        <div id="educationContainer">
+                            <div class="education-entry">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label class="form-label">Degree/Certification *</label>
+                                        <input type="text" name="educationDegree" class="form-control" placeholder="e.g. Bachelor of Science" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="form-label">Institution Name *</label>
+                                        <input type="text" name="educationInstitution" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label class="form-label">Graduation Date *</label>
+                                        <input type="month" name="educationDate" class="form-control" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="form-label">GPA (Optional)</label>
+                                        <input type="text" name="educationGpa" class="form-control" placeholder="3.8/4.0">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <h3 class="section-title">Skills</h3>
+                        <div class="input-group">
+                            <label for="technicalSkills" class="form-label">Technical Skills *</label>
+                            <input type="text" id="technicalSkills" name="technicalSkills" class="form-control" placeholder="JavaScript, Python, React, Node.js (comma-separated)" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="softSkills" class="form-label">Soft Skills</label>
+                            <input type="text" id="softSkills" name="softSkills" class="form-control" placeholder="Leadership, Communication, Problem Solving (comma-separated)">
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="form-group">
+                        <div class="section-header">
+                            <h3 class="section-title">Projects/Portfolio</h3>
+                            <button type="button" class="btn btn--secondary btn--sm" id="addProjectBtn">Add Another Project</button>
+                        </div>
+                        <div id="projectsContainer">
+                            <div class="project-entry">
+                                <div class="input-row">
+                                    <div class="input-group">
+                                        <label class="form-label">Project Name</label>
+                                        <input type="text" name="projectName" class="form-control">
+                                    </div>
+                                    <div class="input-group">
+                                        <label class="form-label">Technologies Used</label>
+                                        <input type="text" name="projectTechnologies" class="form-control" placeholder="React, Node.js, MongoDB">
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label class="form-label">Project Description</label>
+                                    <textarea name="projectDescription" class="form-control" rows="2" placeholder="Brief description of the project..."></textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label class="form-label">Project URL</label>
+                                    <input type="url" name="projectUrl" class="form-control" placeholder="https://github.com/username/project">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section">
+                <div class="preview-container" id="previewContainer">
+                    <div class="resume-preview modern-template" id="resumePreview">
+                        <div class="resume-header">
+                            <h1 class="preview-name" id="previewName">Your Name</h1>
+                            <h2 class="preview-title" id="previewTitle">Professional Title</h2>
+                            <div class="contact-info" id="previewContact">
+                                <span class="contact-item" id="previewPhone"></span>
+                                <span class="contact-item" id="previewEmail"></span>
+                                <span class="contact-item" id="previewLinkedin"></span>
+                                <span class="contact-item" id="previewWebsite"></span>
+                                <span class="contact-item" id="previewLocation"></span>
+                            </div>
+                        </div>
+
+                        <div class="resume-body">
+                            <div class="section summary-section" id="previewSummarySection">
+                                <h3 class="section-heading">Professional Summary</h3>
+                                <p class="summary-text" id="previewSummary">Your professional summary will appear here...</p>
+                            </div>
+
+                            <div class="section work-section" id="previewWorkSection">
+                                <h3 class="section-heading">Work Experience</h3>
+                                <div class="work-list" id="previewWorkList"></div>
+                            </div>
+
+                            <div class="section education-section" id="previewEducationSection">
+                                <h3 class="section-heading">Education</h3>
+                                <div class="education-list" id="previewEducationList"></div>
+                            </div>
+
+                            <div class="section skills-section" id="previewSkillsSection">
+                                <h3 class="section-heading">Skills</h3>
+                                <div class="skills-content">
+                                    <div class="skill-group" id="previewTechnicalSkills"></div>
+                                    <div class="skill-group" id="previewSoftSkills"></div>
+                                </div>
+                            </div>
+
+                            <div class="section projects-section" id="previewProjectsSection">
+                                <h3 class="section-heading">Projects</h3>
+                                <div class="projects-list" id="previewProjectsList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <button type="button" class="btn btn--primary" id="exportBtn">Export to PDF</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
